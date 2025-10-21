@@ -1,0 +1,140 @@
+body{
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #181818;
+}
+
+a{ 
+  color: grey;
+  text-decoration: none;
+}
+
+/* Header */
+.header{
+  background-color: #212121;
+  box-shadow: 1px 1px 4px 0 rgba(0, 0, 0, .1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.logo{
+  float: left;
+  font-size: 25px;
+  padding: 10px 20px;
+  line-height: 40px;
+}
+
+/* Lista menu (mobile: nascosta e collapsable) */
+.header ul{
+  margin: 0;
+  list-style: none;
+  overflow: hidden;
+  background-color: #212121;
+  padding-left: 0;
+}
+
+.header ul a{
+  display: block;
+  padding: 20px;
+  
+}
+
+.header ul a:hover{
+  background-color: #181818;
+}
+
+/* Contenitore collassabile */
+.menu{
+  clear: both;
+  max-height: 0;
+  transition: max-height .2s ease-out;
+}
+
+/* Checkbox nascosto */
+.menu-btn{
+  display: none;
+}
+
+/* Icona hamburger */
+.menu-icon{
+  padding: 28px 20px;
+  position: relative;
+  float: right;
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu-icon .nav-icon{
+  background: grey;
+  display: block;
+  width: 18px;
+  height: 2px;
+  position: relative;
+  transition: background-color .2s ease-out;
+}
+
+.menu-icon .nav-icon:before,
+.menu-icon .nav-icon:after{
+  background: grey;
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transition: all .2s ease-out;
+}
+
+.menu-icon .nav-icon:before{ top: 5px; }
+.menu-icon .nav-icon:after { top: -5px; }
+
+/* Stato: menu APERTO (checkbox checked) */
+.menu-btn:checked ~ .menu{
+  /* altezza sufficiente a mostrare tutti i <li> */
+  max-height: 260px;
+}
+
+.menu-btn:checked ~ .menu-icon .nav-icon{
+  background: transparent;           /* sparisce la linea centrale */
+}
+
+.menu-btn:checked ~ .menu-icon .nav-icon:before{
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+.menu-btn:checked ~ .menu-icon .nav-icon:after{
+  transform: rotate(45deg);
+  top: 0;
+}
+
+/* Desktop / tablet: menu orizzontale sempre visibile */
+@media (min-width: 768px){
+  .menu{
+    clear: none;
+    float: right;
+    max-height: none;   /* nessun collasso */
+  }
+
+  .menu li{
+    float: left;
+  }
+
+  .menu-icon{
+    display: none;      /* nasconde l’hamburger */
+  }
+
+  .header ul a{
+    padding: 20px 25px;
+  }
+}
+
+/* Spazio sotto l'header fisso (utile se aggiungi contenuti) */
+@media (min-width: 0px){
+  body::before{
+    content: "";
+    display: block;
+    height: 60px; /* altezza approssimativa dell'header */
+  }
+}
